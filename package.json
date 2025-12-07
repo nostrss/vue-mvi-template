@@ -1,5 +1,5 @@
 {
-  "name": "vue-template",
+  "name": "vue-mvi-template",
   "version": "0.0.0",
   "private": true,
   "type": "module",
