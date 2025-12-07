@@ -1,12 +1,20 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { api } from '@/api/client'
-import { PostsListSchema, type Post } from '@/schemas/posts'
+import { PostsListSchema } from '@/schemas/posts'
 import { queryKeys } from '@/queries/keys'
+import { useRxState } from '@/composables/rx'
+import { usePostsFeature } from '@/composables/usePostsFeature'
 
-// 포스트 상세 토글 상태
-const expandedPostId = ref<number | null>(null)
+// MVI Feature 초기화
+const { model, intent, state$ } = usePostsFeature()
+
+// RxJS Observable을 Vue ref로 변환
+const { state } = useRxState(state$, {
+  initialValue: model.currentState,
+  shallow: true,
+})
 
 // TanStack Query를 사용한 API 호출
 const {
@@ -17,7 +25,6 @@ const {
 } = useQuery({
   queryKey: queryKeys.posts.lists(),
   queryFn: async () => {
-    // Korean JSON API 호출 (Zod 스키마로 검증)
     return await api.get('https://koreanjson.com/posts', PostsListSchema)
   },
 })
@@ -28,9 +35,9 @@ const errorMessage = computed(() => {
   return error.value instanceof Error ? error.value.message : '포스트를 불러오는데 실패했습니다.'
 })
 
-// 포스트 상세 토글
+// 포스트 토글 - Intent 호출
 const togglePost = (postId: number) => {
-  expandedPostId.value = expandedPostId.value === postId ? null : postId
+  intent.togglePost(postId)
 }
 </script>
 
@@ -50,9 +57,7 @@ const togglePost = (postId: number) => {
     </div>
 
     <!-- 로딩 상태 -->
-    <div v-if="isLoading && !posts" class="loading">
-      포스트를 불러오는 중...
-    </div>
+    <div v-if="isLoading && !posts" class="loading">포스트를 불러오는 중...</div>
 
     <!-- 포스트 목록 -->
     <div v-else-if="posts" class="posts-list">
@@ -60,20 +65,24 @@ const togglePost = (postId: number) => {
         <div class="post-header" @click="togglePost(post.id)">
           <h3>{{ post.id }}. {{ post.title }}</h3>
           <span class="toggle-icon">
-            {{ expandedPostId === post.id ? '▼' : '▶' }}
+            {{ state.expandedPostId === post.id ? '▼' : '▶' }}
           </span>
         </div>
 
         <!-- 상세 내용 (클릭 시 확장) -->
-        <div v-if="expandedPostId === post.id" class="post-details">
+        <div v-if="state.expandedPostId === post.id" class="post-details">
           <div class="post-content">
             <strong>내용:</strong>
             <p>{{ post.content }}</p>
           </div>
           <div class="post-meta">
             <p><strong>작성자 ID:</strong> {{ post.UserId }}</p>
-            <p><strong>생성일:</strong> {{ new Date(post.createdAt).toLocaleString('ko-KR') }}</p>
-            <p><strong>수정일:</strong> {{ new Date(post.updatedAt).toLocaleString('ko-KR') }}</p>
+            <p>
+              <strong>생성일:</strong> {{ new Date(post.createdAt).toLocaleString('ko-KR') }}
+            </p>
+            <p>
+              <strong>수정일:</strong> {{ new Date(post.updatedAt).toLocaleString('ko-KR') }}
+            </p>
           </div>
         </div>
       </div>

@@ -1,31 +1,31 @@
 import { onUnmounted } from 'vue'
-import { ExampleModel, createExampleModel, type ExampleState } from './model'
-import { ExampleIntent, createExampleIntent } from './intent'
+import { PostsModel, createPostsModel, type PostsState } from '@/models/posts'
+import { PostsIntent, createPostsIntent } from '@/intents/posts'
 
-export { ExampleModel, ExampleIntent }
-export type { ExampleState }
+export { PostsModel, PostsIntent }
+export type { PostsState }
 
 /**
- * MVI Feature Composable
+ * Posts Feature Composable
  *
  * Model, Intent, View를 연결하는 composable
  *
  * @example
  * ```vue
  * <script setup>
- * const { model, intent, state$ } = useExampleFeature()
+ * const { model, intent, state$ } = usePostsFeature()
  *
  * // Intent를 통해 사용자 액션 처리
- * intent.increment()
+ * intent.togglePost(postId)
  *
  * // state$를 useRxState로 구독하여 View에 렌더링
- * const { state } = useRxState(state$)
+ * const { state } = useRxState(state$, { initialValue: model.currentState })
  * </script>
  * ```
  */
-export function useExampleFeature() {
-  const model = createExampleModel()
-  const intent = createExampleIntent()
+export function usePostsFeature() {
+  const model = createPostsModel()
+  const intent = createPostsIntent()
 
   // Intent의 Action 스트림을 Model에 연결
   const subscription = intent.actions$.subscribe((action) => {
@@ -45,6 +45,3 @@ export function useExampleFeature() {
     state$: model.state,
   }
 }
-
-// View 컴포넌트 export
-export { default as ExampleView } from './ExampleView.vue'
