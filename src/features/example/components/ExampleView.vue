@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
 import { useRxState } from '@/shared/composables/rx'
-import { useExampleFeature } from '../use-example-feature'
+import { useExampleFeature } from '@/features/example/useExampleFeature'
 
 const { model, intent, state$ } = useExampleFeature()
 

@@ -1,2 +1,2 @@
-export * from './use-rx-state'
-export * from './use-rx-watch'
+export * from '@/shared/composables/rx/useRxState'
+export * from '@/shared/composables/rx/useRxWatch'

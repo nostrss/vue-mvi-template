@@ -1,1 +1,1 @@
-export * from './common.schema'
+export * from '@/shared/schemas/commonSchema'

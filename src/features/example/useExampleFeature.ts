@@ -1,6 +1,6 @@
 import { onUnmounted } from 'vue'
-import { ExampleModel, createExampleModel, type ExampleState } from './example.model'
-import { ExampleIntent, createExampleIntent } from './example.intent'
+import { ExampleModel, createExampleModel, type ExampleState } from '@/features/example/exampleModel'
+import { ExampleIntent, createExampleIntent } from '@/features/example/exampleIntent'
 
 export { ExampleModel, ExampleIntent }
 export type { ExampleState }
