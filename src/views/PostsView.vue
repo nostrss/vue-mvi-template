@@ -1,39 +1,37 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed } from 'vue'
+import { useQuery } from '@tanstack/vue-query'
 import { api } from '@/api/client'
 import { PostsListSchema, type Post } from '@/schemas/posts'
+import { queryKeys } from '@/queries/keys'
 
-// 상태 관리
-const posts = ref<Post[]>([])
-const isLoading = ref(false)
-const error = ref<string | null>(null)
+// 포스트 상세 토글 상태
 const expandedPostId = ref<number | null>(null)
 
-// API 호출 함수
-const fetchPosts = async () => {
-  isLoading.value = true
-  error.value = null
-
-  try {
+// TanStack Query를 사용한 API 호출
+const {
+  data: posts,
+  isLoading,
+  error,
+  refetch,
+} = useQuery({
+  queryKey: queryKeys.posts.lists(),
+  queryFn: async () => {
     // Korean JSON API 호출 (Zod 스키마로 검증)
-    const data = await api.get('https://koreanjson.com/posts', PostsListSchema)
-    posts.value = data
-  } catch (err) {
-    error.value = err instanceof Error ? err.message : '포스트를 불러오는데 실패했습니다.'
-  } finally {
-    isLoading.value = false
-  }
-}
+    return await api.get('https://koreanjson.com/posts', PostsListSchema)
+  },
+})
+
+// 에러 메시지 변환
+const errorMessage = computed(() => {
+  if (!error.value) return null
+  return error.value instanceof Error ? error.value.message : '포스트를 불러오는데 실패했습니다.'
+})
 
 // 포스트 상세 토글
 const togglePost = (postId: number) => {
   expandedPostId.value = expandedPostId.value === postId ? null : postId
 }
-
-// 컴포넌트 마운트 시 데이터 로드
-onMounted(() => {
-  fetchPosts()
-})
 </script>
 
 <template>
@@ -41,23 +39,23 @@ onMounted(() => {
     <h1>포스트 목록</h1>
 
     <div class="actions">
-      <button @click="fetchPosts" :disabled="isLoading">
+      <button @click="() => refetch()" :disabled="isLoading">
         {{ isLoading ? '로딩 중...' : '새로고침' }}
       </button>
     </div>
 
     <!-- 에러 메시지 -->
-    <div v-if="error" class="error">
-      {{ error }}
+    <div v-if="errorMessage" class="error">
+      {{ errorMessage }}
     </div>
 
     <!-- 로딩 상태 -->
-    <div v-if="isLoading && posts.length === 0" class="loading">
+    <div v-if="isLoading && !posts" class="loading">
       포스트를 불러오는 중...
     </div>
 
     <!-- 포스트 목록 -->
-    <div v-else class="posts-list">
+    <div v-else-if="posts" class="posts-list">
       <div v-for="post in posts" :key="post.id" class="post-item">
         <div class="post-header" @click="togglePost(post.id)">
           <h3>{{ post.id }}. {{ post.title }}</h3>
@@ -82,7 +80,7 @@ onMounted(() => {
     </div>
 
     <!-- API 응답 예시 (첫 번째 포스트) -->
-    <details v-if="posts.length > 0" class="response-example">
+    <details v-if="posts && posts.length > 0" class="response-example">
       <summary>API 응답 예시 (첫 번째 포스트)</summary>
       <pre>{{ JSON.stringify(posts[0], null, 2) }}</pre>
     </details>

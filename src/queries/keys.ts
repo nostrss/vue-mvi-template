@@ -19,14 +19,14 @@ export const queryKeys = {
     detail: (id: number) => [...queryKeys.users.details(), id] as const,
   },
 
-  // 새 도메인 추가 예시:
-  // posts: {
-  //   all: ['posts'] as const,
-  //   lists: () => [...queryKeys.posts.all, 'list'] as const,
-  //   list: (filters: Record<string, unknown>) => [...queryKeys.posts.lists(), filters] as const,
-  //   details: () => [...queryKeys.posts.all, 'detail'] as const,
-  //   detail: (id: number) => [...queryKeys.posts.details(), id] as const,
-  // },
+  // posts 도메인
+  posts: {
+    all: ['posts'] as const,
+    lists: () => [...queryKeys.posts.all, 'list'] as const,
+    list: (filters: Record<string, unknown>) => [...queryKeys.posts.lists(), filters] as const,
+    details: () => [...queryKeys.posts.all, 'detail'] as const,
+    detail: (id: number) => [...queryKeys.posts.details(), id] as const,
+  },
 }
 
 /**
