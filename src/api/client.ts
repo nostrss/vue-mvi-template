@@ -24,7 +24,9 @@ export async function apiClient<T>(
 ): Promise<T> {
   const { params, ...fetchConfig } = config
 
-  let url = `${BASE_URL}${endpoint}`
+  // 전체 URL이 들어오면 BASE_URL을 붙이지 않음
+  const isFullUrl = endpoint.startsWith('http://') || endpoint.startsWith('https://')
+  let url = isFullUrl ? endpoint : `${BASE_URL}${endpoint}`
 
   if (params) {
     const searchParams = new URLSearchParams()
