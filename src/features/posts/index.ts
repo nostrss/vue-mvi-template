@@ -1,0 +1,5 @@
+export { usePostsFeature } from './use-posts-feature'
+export { createPostsModel, PostsModel, type PostsState, type PostsAction } from './posts.model'
+export { createPostsIntent, PostsIntent } from './posts.intent'
+export { PostSchema, PostsListSchema, type Post, type PostsList } from './posts.schema'
+export { queryKeys as postsQueryKeys } from './posts.queries'

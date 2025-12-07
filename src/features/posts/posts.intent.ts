@@ -1,5 +1,5 @@
 import { Subject, merge, map, debounceTime, distinctUntilChanged, type Observable } from 'rxjs'
-import type { PostsAction } from '@/models/posts'
+import type { PostsAction } from './posts.model'
 
 /**
  * Intent - 사용자 의도를 Action으로 변환

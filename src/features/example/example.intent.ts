@@ -1,5 +1,5 @@
 import { Subject, merge, map, filter, debounceTime, distinctUntilChanged, switchMap, catchError, of, from, type Observable } from 'rxjs'
-import type { ExampleAction } from '@/models/example'
+import type { ExampleAction } from './example.model'
 
 /**
  * Intent - 사용자 의도를 Action으로 변환

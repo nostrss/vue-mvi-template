@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ExampleView from '@/components/ExampleView.vue'
+import { ExampleView } from '@/features/example'
 </script>
 
 <template>

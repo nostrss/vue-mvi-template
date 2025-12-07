@@ -1,6 +1,6 @@
 import { onUnmounted } from 'vue'
-import { PostsModel, createPostsModel, type PostsState } from '@/models/posts'
-import { PostsIntent, createPostsIntent } from '@/intents/posts'
+import { PostsModel, createPostsModel, type PostsState } from './posts.model'
+import { PostsIntent, createPostsIntent } from './posts.intent'
 
 export { PostsModel, PostsIntent }
 export type { PostsState }

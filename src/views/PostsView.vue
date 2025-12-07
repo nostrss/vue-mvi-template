@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
-import { api } from '@/api/client'
-import { PostsListSchema } from '@/schemas/posts'
-import { queryKeys } from '@/queries/keys'
-import { useRxState } from '@/composables/rx'
-import { usePostsFeature } from '@/composables/usePostsFeature'
+import { api } from '@/shared/api/client'
+import { PostsListSchema, postsQueryKeys, usePostsFeature } from '@/features/posts'
+import { useRxState } from '@/shared/composables/rx'
 
 // MVI Feature 초기화
 const { model, intent, state$ } = usePostsFeature()
@@ -23,7 +21,7 @@ const {
   error,
   refetch,
 } = useQuery({
-  queryKey: queryKeys.posts.lists(),
+  queryKey: postsQueryKeys.lists(),
   queryFn: async () => {
     return await api.get('https://koreanjson.com/posts', PostsListSchema)
   },
